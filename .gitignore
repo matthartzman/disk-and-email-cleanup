@@ -1,0 +1,16 @@
+data/
+work/
+archive/
+*.csv
+*.xml
+*.txt
+!README.md
+!requirements*.txt
+*.bak
+*.env
+*secret*
+*password*
+__pycache__/
+token*.json
+credentials*.json
+config/addresses.json
