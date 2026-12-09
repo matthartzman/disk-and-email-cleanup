@@ -42,6 +42,9 @@ foreach ($j in $jobs) {
   $rc = $LASTEXITCODE
   $sum = ($out | Select-String -Pattern 'Files :|Bytes :' | ForEach-Object { $_.Line.Trim() }) -join ' | '
   L "$($j.n): robocopy exit $rc  $sum"
+  # robocopy still prints ERROR lines under /NFL; log them so a failed file can be named (first 20 per job).
+  $errs = @($out | Where-Object { $_ -match 'ERROR \d+ \(0x' -or $_ -match '^\s*(The process cannot access|Access is denied|The system cannot)' } | ForEach-Object { "$_".Trim() })
+  if ($errs.Count -gt 0) { $errs | Select-Object -First 20 | ForEach-Object { L "   $($j.n) problem: $_" } }
   if ($rc -ge 8) { $worst = [Math]::Max($worst,$rc) }
 }
 L "=== done (worst exit $worst) ==="
