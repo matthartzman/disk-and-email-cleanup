@@ -8,6 +8,9 @@ Gmail (IMAP), Microsoft 365 (Graph) and Comcast (IMAP).
 - `scripts/` - the scripts (tracked in git).
 - `scripts/cleanup_paths.py` - the single place that defines data, work and archive locations.
 - `scripts/misc/` - standalone helpers (e.g. AutoWindowsUpdate.ps1).
+- `scripts/misc/check_local_vs_git.ps1` - read-only check before building: compares the local folder with GitHub
+  (unpushed commits, uncommitted or untracked files) and flags truncated or damaged files (empty, NUL bytes,
+  much smaller than committed, OneDrive cloud-only) and Python/PowerShell files that no longer parse.
 - `data/` - live mail rules, decision CSVs, logs and sender lists (not tracked).
 - `work/` - scratch output from earlier runs (not tracked).
 - `archive/` - one-time runs that are finished (not tracked).
